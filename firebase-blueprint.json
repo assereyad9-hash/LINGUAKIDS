@@ -1,0 +1,195 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student account profile, language preferences, XP, streaks, audio settings, and progress metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Student display name." },
+        "email": { "type": "string", "description": "Student email from Google Sign-In (private)." },
+        "avatarId": { "type": "string", "description": "Selected playful avatar identifier." },
+        "uiLanguage": { "type": "string", "enum": ["ARABIC", "ENGLISH", "FRENCH", "GERMAN", "ITALIAN"] },
+        "learningLanguage": { "type": "string", "enum": ["ARABIC", "ENGLISH", "FRENCH", "GERMAN", "ITALIAN"] },
+        "learningLanguages": { "type": "array", "description": "Up to 5 active learning language codes." },
+        "cefrLevel": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "xp": { "type": "integer", "description": "Total earned experience points." },
+        "streakDays": { "type": "integer", "description": "Current consecutive day streak." },
+        "lastStudyDate": { "type": "string", "description": "YYYY-MM-DD of last completed activity." },
+        "dailyGoalXp": { "type": "integer", "description": "Daily XP target." },
+        "todayXp": { "type": "integer", "description": "XP earned on lastStudyDate." },
+        "lessonsCompletedCount": { "type": "integer", "description": "Total lessons completed." },
+        "gamesPlayedCount": { "type": "integer", "description": "Total games played." },
+        "perfectScoresCount": { "type": "integer", "description": "Quizzes completed with 100% score." },
+        "wordsSavedCount": { "type": "integer", "description": "Words saved in vocabulary library." },
+        "aiMessagesCount": { "type": "integer", "description": "Messages sent to AI Tutor." },
+        "musicEnabled": { "type": "boolean" },
+        "musicVolume": { "type": "number" },
+        "musicTrack": { "type": "string", "enum": ["HOME", "LESSONS", "GAMES"] },
+        "sfxEnabled": { "type": "boolean" },
+        "sfxVolume": { "type": "number" },
+        "speechRate": { "type": "number" },
+        "darkMode": { "type": "boolean" },
+        "largeText": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "reminderHour": { "type": "integer" },
+        "reminderMinute": { "type": "integer" },
+        "onboardingCompleted": { "type": "boolean" },
+        "weeklyXp": { "type": "array", "description": "7-element XP array Mon-Sun." },
+        "skillScores": { "type": "object", "description": "Map of skill name to completed count." },
+        "claimedChallenges": { "type": "array", "description": "Challenge IDs claimed today." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "uiLanguage", "learningLanguage", "xp", "streakDays", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Completion state and best score for a single lesson.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "language": { "type": "string", "enum": ["ARABIC", "ENGLISH", "FRENCH", "GERMAN", "ITALIAN"] },
+        "cefrLevel": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "skill": { "type": "string", "enum": ["VOCAB", "GRAMMAR", "LISTENING", "READING", "WRITING", "SPEAKING"] },
+        "completed": { "type": "boolean" },
+        "bestScore": { "type": "integer" },
+        "attempts": { "type": "integer" },
+        "xpEarned": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "lessonId", "language", "cefrLevel", "skill", "completed", "bestScore", "attempts", "xpEarned", "createdAt", "updatedAt"]
+    },
+    "VocabularyWord": {
+      "title": "VocabularyWord",
+      "description": "Personal saved vocabulary entry synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "wordKey": { "type": "string" },
+        "language": { "type": "string", "enum": ["ARABIC", "ENGLISH", "FRENCH", "GERMAN", "ITALIAN"] },
+        "nativeLanguage": { "type": "string", "enum": ["ARABIC", "ENGLISH", "FRENCH", "GERMAN", "ITALIAN"] },
+        "term": { "type": "string" },
+        "translation": { "type": "string" },
+        "phonetic": { "type": "string" },
+        "example": { "type": "string" },
+        "category": { "type": "string" },
+        "mastered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "language", "term", "translation", "mastered", "createdAt", "updatedAt"]
+    },
+    "GameResult": {
+      "title": "GameResult",
+      "description": "Recorded score for a language mini-game session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "gameType": { "type": "string", "enum": ["WORD_MATCH", "SENTENCE_ORDER", "MEMORY", "WORD_GUESS"] },
+        "language": { "type": "string", "enum": ["ARABIC", "ENGLISH", "FRENCH", "GERMAN", "ITALIAN"] },
+        "score": { "type": "integer" },
+        "xpEarned": { "type": "integer" },
+        "accuracy": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "gameType", "language", "score", "xpEarned", "accuracy", "createdAt"]
+    },
+    "AiConversation": {
+      "title": "AiConversation",
+      "description": "Saved AI Tutor conversation metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "language": { "type": "string", "enum": ["ARABIC", "ENGLISH", "FRENCH", "GERMAN", "ITALIAN"] },
+        "topic": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "language", "topic", "lastMessage", "messageCount", "createdAt", "updatedAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Single message inside an AI Tutor conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "createdAt"]
+    },
+    "AchievementUnlock": {
+      "title": "AchievementUnlock",
+      "description": "Unlocked badge record for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "badgeId": { "type": "string" },
+        "xpBonus": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "badgeId", "xpBonus", "createdAt"]
+    },
+    "CustomLesson": {
+      "title": "CustomLesson",
+      "description": "Admin-managed custom lesson content.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "language": { "type": "string", "enum": ["ARABIC", "ENGLISH", "FRENCH", "GERMAN", "ITALIAN"] },
+        "cefrLevel": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "skill": { "type": "string", "enum": ["VOCAB", "GRAMMAR", "LISTENING", "READING", "WRITING", "SPEAKING"] },
+        "wordTerm": { "type": "string" },
+        "wordTranslation": { "type": "string" },
+        "exampleSentence": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "title", "language", "cefrLevel", "skill", "wordTerm", "wordTranslation", "published", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile and settings owned strictly by userId."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Per-lesson completion and best scores owned strictly by userId."
+    },
+    "/users/{userId}/vocabulary/{wordId}": {
+      "schema": { "$ref": "#/entities/VocabularyWord" },
+      "description": "Personal saved vocabulary words owned strictly by userId."
+    },
+    "/users/{userId}/gameResults/{resultId}": {
+      "schema": { "$ref": "#/entities/GameResult" },
+      "description": "Mini-game session scores owned strictly by userId."
+    },
+    "/users/{userId}/aiConversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/AiConversation" },
+      "description": "Separate saved AI Tutor conversation threads owned strictly by userId."
+    },
+    "/users/{userId}/aiConversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/AiMessage" },
+      "description": "Messages inside an AI Tutor conversation owned strictly by userId."
+    },
+    "/users/{userId}/achievements/{badgeId}": {
+      "schema": { "$ref": "#/entities/AchievementUnlock" },
+      "description": "Unlocked achievement badges owned strictly by userId."
+    },
+    "/customLessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/CustomLesson" },
+      "description": "Admin-managed custom lessons readable by signed-in students when published."
+    }
+  }
+}

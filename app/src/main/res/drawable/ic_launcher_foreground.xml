@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Friendly Educational Owl Mascot inside 66dp safe zone (center 54,54) -->
+    <!-- Wings -->
+    <path
+        android:fillColor="#9A5B2A"
+        android:pathData="M31,56 C24,60 22,70 28,74 C33,76 37,70 37,62 Z" />
+    <path
+        android:fillColor="#9A5B2A"
+        android:pathData="M77,56 C84,60 86,70 80,74 C75,76 71,70 71,62 Z" />
+    <!-- Feet -->
+    <path
+        android:fillColor="#FF9F1C"
+        android:pathData="M43,78 C43,76 47,76 48,79 C48,81 42,81 43,78 Z" />
+    <path
+        android:fillColor="#FF9F1C"
+        android:pathData="M60,78 C61,76 65,76 65,78 C66,81 60,81 60,79 Z" />
+    <!-- Owl body -->
+    <path
+        android:fillColor="#C47B3E"
+        android:pathData="M54,34 C38,34 31,45 31,58 C31,72 40,80 54,80 C68,80 77,72 77,58 C77,45 70,34 54,34 Z" />
+    <!-- Cream belly -->
+    <path
+        android:fillColor="#FFF1D6"
+        android:pathData="M54,55 C44,55 39,62 39,70 C39,76 45,79 54,79 C63,79 69,76 69,70 C69,62 64,55 54,55 Z" />
+    <!-- Feather tufts on belly -->
+    <path
+        android:fillColor="#E3BA8A"
+        android:pathData="M47,65 Q50,68 53,65 Q56,68 59,65"
+        android:strokeColor="#D9A875"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M49,71 Q54,74 59,71"
+        android:strokeColor="#D9A875"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round" />
+    <!-- Big white expressive eye circles -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,42 a8,8 0 1,0 0,16 a8,8 0 1,0 0,-16 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M63,42 a8,8 0 1,0 0,16 a8,8 0 1,0 0,-16 z" />
+    <!-- Pupils -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M46,45.5 a4.5,4.5 0 1,0 0,9 a4.5,4.5 0 1,0 0,-9 z" />
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M62,45.5 a4.5,4.5 0 1,0 0,9 a4.5,4.5 0 1,0 0,-9 z" />
+    <!-- Eye sparkles -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44.5,47.2 a1.6,1.6 0 1,0 0,3.2 a1.6,1.6 0 1,0 0,-3.2 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60.5,47.2 a1.6,1.6 0 1,0 0,3.2 a1.6,1.6 0 1,0 0,-3.2 z" />
+    <!-- Beak -->
+    <path
+        android:fillColor="#FFD43B"
+        android:pathData="M54,53 L49.5,58.5 L54,62.5 L58.5,58.5 Z" />
+    <path
+        android:fillColor="#FF9F1C"
+        android:pathData="M54,58.5 L49.5,58.5 L54,62.5 L58.5,58.5 Z" />
+    <!-- Blue Graduation Cap -->
+    <path
+        android:fillColor="#1E40AF"
+        android:pathData="M41,33 L67,33 L67,38.5 C61,40.5 47,40.5 41,38.5 Z" />
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M54,23 L75,30 L54,36.5 L33,30 Z" />
+    <!-- Tassel -->
+    <path
+        android:fillColor="#FFD43B"
+        android:pathData="M54,29.5 L70,32.5 L70,40"
+        android:strokeColor="#FFD43B"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#FFD43B"
+        android:pathData="M70,39.5 a2.3,2.3 0 1,0 0,4.6 a2.3,2.3 0 1,0 0,-4.6 z" />
+    <!-- Cute Sparkles -->
+    <path
+        android:fillColor="#FFD43B"
+        android:pathData="M28,36 L29.5,39.5 L33,41 L29.5,42.5 L28,46 L26.5,42.5 L23,41 L26.5,39.5 Z" />
+    <path
+        android:fillColor="#2ED573"
+        android:pathData="M80,26 L81.2,28.8 L84,30 L81.2,31.2 L80,34 L78.8,31.2 L76,30 L78.8,28.8 Z" />
+</vector>

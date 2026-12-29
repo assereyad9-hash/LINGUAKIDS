@@ -1,0 +1,6 @@
+{
+  "name": "LinguaKids",
+  "description": "Playful child-friendly language learning app for Arabic, English, French, German, and Italian with interactive lessons, games, audio system, AI tutor, and cloud progress sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
